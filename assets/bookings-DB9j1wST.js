@@ -1,0 +1,5 @@
+import{m as e,o as t}from"./x-yAVtWJ1p.js";import{S as n,h as r,r as i,x as a}from"./index-BqjUdHue.js";var o=e();function s(){return(0,o.jsxs)(`section`,{className:`block split contact`,children:[(0,o.jsxs)(`div`,{children:[(0,o.jsx)(`p`,{className:`label`,children:`Bookings & enquiries`}),(0,o.jsx)(`h1`,{children:`Book Luke`}),(0,o.jsx)(`p`,{children:`Choose a booking to start an email to Luke’s team. Include your project, dates, location, budget and contact details.`}),(0,o.jsx)(`div`,{className:`options`,children:[`Studio session`,`Tour or musical direction`,`Luke Smith live show`,`Production or songwriting`,`Masterclass`].map(e=>(0,o.jsxs)(`a`,{href:`mailto:`+i+`?subject=`+encodeURIComponent(`Luke Smith | `+e)+`&body=`+encodeURIComponent(`Project: `+e+`\r
+Dates: \r
+Location: \r
+Budget: \r
+Contact: `),children:[e,` `,(0,o.jsx)(a,{})]},e))}),(0,o.jsxs)(`a`,{className:`lineLink`,href:`mailto:`+i,children:[i,` `,(0,o.jsx)(a,{})]}),` `,(0,o.jsxs)(t,{to:`/sessions`,className:`lineLink`,children:[`Session credits `,(0,o.jsx)(n,{})]})]}),(0,o.jsx)(`img`,{src:r(`smile`),alt:`Luke smiling at a live show`})]})}export{s as component};
