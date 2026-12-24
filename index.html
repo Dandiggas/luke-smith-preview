@@ -53,7 +53,17 @@
       font-size: clamp(28px, 2.6vw, 48px);
       margin-top: 0.45em;
     }
+    @font-face {
+      font-family: Orbitron;
+      src: url("sleeve/assets/fonts/Orbitron-Regular.ttf");
+      font-display: swap;
+    }
+    h1 span {
+      font-family: Orbitron, sans-serif;
+      white-space: nowrap;
+    }
     h1 i {
+      white-space: nowrap;
       color: #546673;
     }
     main {
@@ -110,10 +120,90 @@
     body.phone main {
       padding-block: 1.5vw;
     }
-    body.phone p {
+    body.phone main p {
       display: none;
     }
+    .intro {
+      max-width: 1700px;
+      margin: 1.3rem auto 0;
+      font-size: 18px;
+    }
+    form {
+      max-width: 720px;
+      margin: 1vw auto 5vw;
+      padding: clamp(20px, 3vw, 40px);
+      background: #fff;
+      border: 1px solid #84969d;
+    }
+    form h2 {
+      margin: 0;
+    }
+    form p {
+      max-width: none;
+    }
+    fieldset {
+      border: 0;
+      margin: 1.6rem 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    legend,
+    form > label {
+      display: block;
+      padding: 0;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+    fieldset label {
+      flex: 1 1 130px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 16px;
+      border: 1px solid #84969d;
+      cursor: pointer;
+    }
+    fieldset label:has(:checked) {
+      border-color: #1c2c3b;
+      box-shadow: inset 0 0 0 1px #1c2c3b;
+      font-weight: 600;
+    }
+    input {
+      accent-color: #1c2c3b;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+    }
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 14px;
+      font: inherit;
+      color: inherit;
+      background: #fff;
+      border: 1px solid #84969d;
+      border-radius: 0;
+      resize: vertical;
+    }
+    form button {
+      min-height: 52px;
+      margin-top: 1rem;
+      padding: 0 24px;
+      background: #1c2c3b;
+      color: #fff;
+      font-weight: 600;
+    }
+    :focus-visible {
+      outline: 3px solid #b8542f;
+      outline-offset: 2px;
+    }
     @media (max-width: 820px) {
+      form button {
+        width: 100%;
+      }
       header {
         flex-wrap: wrap;
       }
@@ -131,11 +221,12 @@
     }
   </style>
   <header>
-    <h1>Luke Smith <i>/ Three directions</i></h1>
+    <h1><span>Luke Smith</span> <i>/ Three directions</i></h1>
     <nav>
       <button aria-pressed="true">Desktop</button><button aria-pressed="false">Phone</button>
     </nav>
   </header>
+  <p class="intro">Open each draft and have a look around. Then pick your favourite at the bottom of this page.</p>
   <main>
     <a href="sleeve/"
       ><img src="sleeve.jpg" alt="Record sleeve preview" />
@@ -156,9 +247,25 @@
       <span>Open Folio ↗</span></a
     >
   </main>
+  <form>
+    <h2>Pick your favourite draft</h2>
+    <p>
+      Then write all your comments here. When you’re done, send them to me and I’ll take it from
+      there.
+    </p>
+    <fieldset>
+      <legend>My favourite is</legend>
+      <label><input type="radio" name="draft" value="Sleeve" required /> Sleeve</label>
+      <label><input type="radio" name="draft" value="Stage" /> Stage</label>
+      <label><input type="radio" name="draft" value="Folio" /> Folio</label>
+    </fieldset>
+    <label for="comments">All my comments</label>
+    <textarea id="comments" name="comments" required></textarea>
+    <button>Send to Dan on WhatsApp</button>
+  </form>
   <footer>Choose a design to explore.<span>Each version includes all 11 pages.</span></footer>
   <script>
-    const btns = document.querySelectorAll("button");
+    const btns = document.querySelectorAll("nav button");
     btns.forEach(
       (b, i) =>
         (b.onclick = () => {
@@ -169,5 +276,33 @@
               a.getAttribute("href").slice(0, -1) + (i ? "-phone" : "") + ".jpg";
         }),
     );
+
+    // Luke's answers stay in his own browser, so he can open a draft and come back without losing them.
+    // Nothing goes anywhere until he presses send. WhatsApp then opens with his message, and he picks Dan.
+    const form = document.querySelector("form");
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      const comments = form.comments.value.trim();
+      if (!comments) {
+        form.comments.value = "";
+        form.reportValidity();
+        return;
+      }
+      const message = `My favourite draft: ${form.draft.value}\n\nMy comments:\n${comments}`;
+      location.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    };
+    form.oninput = () => {
+      const answers = { draft: form.draft.value, comments: form.comments.value };
+      try {
+        localStorage.setItem("luke-answers", JSON.stringify(answers));
+      } catch {} // Some private windows block this. Sending still works.
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem("luke-answers"));
+      if (saved) {
+        form.draft.value = saved.draft;
+        form.comments.value = saved.comments;
+      }
+    } catch {}
   </script>
 </html>
